@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Vehicles — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>My Electric Vehicles</h2>
+            <p>Register and manage your EVs. Selecting an active vehicle filters compatible chargers across the platform.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-vehicle-btn">+ Add Electric Vehicle</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label for="veh-search">Search Vehicles</label>
+            <input type="search" id="veh-search" class="form-control" placeholder="Brand, model, reg no, nickname..." />
+          </div>
+          <div class="filter-item">
+            <label for="veh-filter-type">Vehicle Type</label>
+            <select id="veh-filter-type" class="form-control">
+              <option value="All">All Vehicle Types</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="veh-filter-connector">Connector Type</label>
+            <select id="veh-filter-connector" class="form-control">
+              <option value="All">All Connectors</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" id="vehicles-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/vehicles.js"></script>
+</body>
+</html>

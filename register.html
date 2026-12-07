@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand-panel">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
+          <span>VoltGrid EV</span>
+        </a>
+      </div>
+
+      <div class="auth-brand-hero">
+        <h1>Join India’s Smart EV Charging Network</h1>
+        <p>Create your demo account in seconds to add your electric vehicles, book charging slots, and track energy usage.</p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <span class="check">✓</span>
+            <span>Support for 6 EV categories &amp; 8 connector standards</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="check">✓</span>
+            <span>Instant reservation &amp; double-booking protection</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="check">✓</span>
+            <span>All data persists safely in your browser localStorage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-brand-footer">
+        <span>VoltGrid EV Platform • Frontend Demo</span>
+        <a href="index.html" style="color:#4ADE80;">← Back to Home</a>
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create EV Owner Account</h2>
+          <p>Register below to start managing your EV charging journeys.</p>
+        </div>
+
+        <div id="register-success" class="alert alert-success hidden" style="margin-bottom:16px;">
+          <div>
+            <strong>Registration Successful!</strong>
+            <div>Your demo account has been saved. Redirecting to login...</div>
+          </div>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="reg-name" class="form-control" placeholder="e.g. Priya Nair" required />
+            <div id="reg-name-err" class="form-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="reg-email" class="form-control" placeholder="e.g. priya@example.com" required />
+            <div id="reg-email-err" class="form-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="e.g. +91 98765 43210" required />
+            <div id="reg-phone-err" class="form-error"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="password" id="reg-password" class="form-control" style="padding-left:14px;padding-right:38px;" placeholder="Min 6 chars" required />
+                <button type="button" class="password-toggle" data-target="reg-password" aria-label="Toggle password visibility"></button>
+              </div>
+              <div id="reg-password-err" class="form-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">Confirm Password <span class="req">*</span></label>
+              <div class="input-with-icon">
+                <input type="password" id="reg-confirm" class="form-control" style="padding-left:14px;padding-right:38px;" placeholder="Repeat password" required />
+                <button type="button" class="password-toggle" data-target="reg-confirm" aria-label="Toggle confirm password visibility"></button>
+              </div>
+              <div id="reg-confirm-err" class="form-error"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:6px;">Create Account</button>
+        </form>
+
+        <div class="auth-switch">
+          Already registered? <a href="login.html" class="link-primary">Sign In</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

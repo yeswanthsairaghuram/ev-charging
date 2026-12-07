@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reservations — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Reserve Charging Slot</h2>
+            <p>Book compatible charging bays in advance with automatic overlap &amp; connector validation.</p>
+          </div>
+        </div>
+
+        <!-- 8-Step Guided Booking Card -->
+        <section class="card" style="margin-bottom:24px;">
+          <div class="card-header">
+            <h3 class="card-title">New Slot Reservation</h3>
+            <span class="badge badge-info">Double-Booking Protected</span>
+          </div>
+          <div class="card-body">
+            <div class="stepper" id="booking-stepper">
+              <div class="step-item active"><span class="step-num">1</span>Station</div>
+              <div class="step-item active"><span class="step-num">2</span>Vehicle</div>
+              <div class="step-item active"><span class="step-num">3</span>Compatibility</div>
+              <div class="step-item active"><span class="step-num">4</span>Point</div>
+              <div class="step-item active"><span class="step-num">5</span>Date</div>
+              <div class="step-item active"><span class="step-num">6</span>Time</div>
+              <div class="step-item active"><span class="step-num">7</span>Duration</div>
+              <div class="step-item active"><span class="step-num">8</span>Confirm</div>
+            </div>
+
+            <form id="reservation-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="res-station">1. Charging Station <span class="req">*</span></label>
+                  <select id="res-station" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="res-vehicle">2. Registered Electric Vehicle <span class="req">*</span></label>
+                  <select id="res-vehicle" class="form-control" required></select>
+                </div>
+              </div>
+
+              <!-- Step 3: Compatibility Check Box -->
+              <div id="res-compat-banner" style="margin-bottom:16px;"></div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="res-point">4. Compatible Charging Point <span class="req">*</span></label>
+                  <select id="res-point" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="res-date">5. Reservation Date <span class="req">*</span></label>
+                  <input type="date" id="res-date" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="res-time">6. Start Time <span class="req">*</span></label>
+                  <input type="time" id="res-time" class="form-control" value="11:00" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="res-duration">7. Duration <span class="req">*</span></label>
+                  <select id="res-duration" class="form-control" required>
+                    <option value="30">30 Minutes</option>
+                    <option value="60" selected>60 Minutes (1 Hour)</option>
+                    <option value="90">90 Minutes (1.5 Hours)</option>
+                    <option value="120">120 Minutes (2 Hours)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="res-estimate-box" style="padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;"></div>
+              <div id="res-error" class="form-error" style="margin-bottom:10px;"></div>
+
+              <button type="submit" class="btn btn-primary btn-lg" id="res-submit-btn">8. Confirm Charging Reservation</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Reservations List -->
+        <section class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h3 class="card-title">My Reservations</h3>
+            <div class="tabs">
+              <button type="button" class="tab-btn active" data-res-tab="upcoming">Upcoming</button>
+              <button type="button" class="tab-btn" data-res-tab="previous">Previous &amp; Cancelled</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;" id="reservations-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/reservations.js"></script>
+</body>
+</html>

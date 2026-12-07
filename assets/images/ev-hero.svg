@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="560" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="greenGlow" x1="120" y1="60" x2="440" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="400" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="280" cy="200" r="145" fill="url(#greenGlow)"/>
+  <circle cx="280" cy="200" r="145" stroke="#16A34A" stroke-opacity="0.3" stroke-dasharray="6 6"/>
+  <!-- Ground Line -->
+  <line x1="60" y1="300" x2="500" y2="300" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <!-- Charging Station Pillar -->
+  <rect x="370" y="128" width="76" height="172" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2.5"/>
+  <rect x="384" y="146" width="48" height="40" rx="8" fill="#16A34A" fill-opacity="0.18" stroke="#22C55E" stroke-width="1.5"/>
+  <path d="M411 154L400 168H408L406 179L417 165H409L411 154Z" fill="#22C55E"/>
+  <rect x="386" y="202" width="44" height="8" rx="4" fill="#334155"/>
+  <rect x="386" y="218" width="32" height="8" rx="4" fill="#16A34A"/>
+  <!-- Cable -->
+  <path d="M370 230C335 230 338 265 304 265" stroke="#22C55E" stroke-width="5" stroke-linecap="round"/>
+  <!-- EV Car Silhouette -->
+  <path d="M108 262C108 248 118 238 132 236L164 200C172 191 184 186 198 186H268C284 186 296 194 306 208L322 232C334 236 342 246 342 260V272C342 278 337 282 331 282H119C113 282 108 278 108 272V262Z" fill="#1E293B" stroke="#475569" stroke-width="2.5"/>
+  <path d="M174 204L154 232H230V198H196C187 198 180 200 174 204Z" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <path d="M242 198V232H302L288 210C282 201 273 198 264 198H242Z" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <!-- Wheels -->
+  <circle cx="164" cy="282" r="22" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+  <circle cx="164" cy="282" r="9" fill="#16A34A"/>
+  <circle cx="288" cy="282" r="22" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+  <circle cx="288" cy="282" r="9" fill="#16A34A"/>
+  <!-- Status Pill -->
+  <rect x="112" y="76" width="176" height="44" rx="22" fill="#0F172A" stroke="#16A34A" stroke-width="1.5"/>
+  <circle cx="136" cy="98" r="6" fill="#22C55E"/>
+  <text x="152" y="103" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Fast DC • 60 kW</text>
+</svg>

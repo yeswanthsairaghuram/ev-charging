@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>EV Owner Dashboard</h2>
+            <p>Overview of your electric vehicles, upcoming bookings, live charging, and energy usage.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="stations.html" class="btn btn-outline">Find Stations</a>
+            <a href="reservations.html" class="btn btn-primary">+ Reserve Charging Slot</a>
+          </div>
+        </div>
+
+        <!-- 5 Summary KPI Cards -->
+        <section class="kpi-grid" id="dashboard-kpis"></section>
+
+        <!-- Active Session Banner / Widget + Default Vehicle -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Energy Consumption (Last 6 Sessions)</h3>
+              <a href="energy.html" class="link-primary text-sm">Detailed Analytics →</a>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="dashboard-energy-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card" id="dashboard-active-session"></div>
+            <div class="card" id="dashboard-default-vehicle"></div>
+          </div>
+        </section>
+
+        <!-- Nearby Stations & Available Points -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Nearby Charging Stations</h3>
+              <a href="stations.html" class="link-primary text-sm">Explore All →</a>
+            </div>
+            <div class="card-body" id="dashboard-nearby-stations"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Available Charging Points</h3>
+              <a href="availability.html" class="link-primary text-sm">Live Board →</a>
+            </div>
+            <div class="card-body" id="dashboard-available-points"></div>
+          </div>
+        </section>
+
+        <!-- Upcoming Reservations & Recent Notifications -->
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Upcoming Reservations</h3>
+              <a href="reservations.html" class="link-primary text-sm">Manage Bookings →</a>
+            </div>
+            <div class="card-body" id="dashboard-upcoming-reservations"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Notifications</h3>
+              <a href="notifications.html" class="link-primary text-sm">View All →</a>
+            </div>
+            <div class="card-body" style="padding:0;" id="dashboard-recent-notifications"></div>
+          </div>
+        </section>
+
+        <!-- Recent Charging Activity -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Charging Activity</h3>
+            <a href="charging.html" class="link-primary text-sm">Go to Charging Session →</a>
+          </div>
+          <div class="card-body" style="padding:0;" id="dashboard-recent-activity"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

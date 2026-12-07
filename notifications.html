@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Notifications Center</h2>
+            <p>Stay updated on charging progress, slot reminders, payments, and station statuses.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="notif-mark-all-btn">Mark All as Read</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label for="notif-filter-status">Status</label>
+            <select id="notif-filter-status" class="form-control">
+              <option value="all">All Notifications</option>
+              <option value="unread">Unread Only</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="notif-filter-type">Notification Type</label>
+            <select id="notif-filter-type" class="form-control">
+              <option value="all">All Types</option>
+              <option value="Charging Completion">Charging Completion</option>
+              <option value="Reservation Reminder">Reservation Reminder</option>
+              <option value="Payment Confirmation">Payment Confirmation</option>
+              <option value="Charging Session Started">Charging Session Started</option>
+              <option value="Charging Session Stopped">Charging Session Stopped</option>
+              <option value="Reservation Cancellation">Reservation Cancellation</option>
+              <option value="Station Availability Update">Station Availability Update</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="card" id="notifications-container"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

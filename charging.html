@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charging Sessions — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Start &amp; Stop Charging Session</h2>
+            <p>Connect your EV to a compatible bay and monitor live simulated energy delivery and cost.</p>
+          </div>
+          <a href="energy.html" class="btn btn-outline">View Energy History</a>
+        </div>
+
+        <!-- Active Charging Dashboard -->
+        <section id="active-charging-section" style="margin-bottom:24px;"></section>
+
+        <!-- Start New Charging Session Form -->
+        <section class="card" id="start-charging-card">
+          <div class="card-header">
+            <h3 class="card-title">Configure &amp; Start Charging Session</h3>
+            <span class="badge badge-available">Compatibility Enforced</span>
+          </div>
+          <div class="card-body">
+            <form id="start-charging-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="chg-vehicle">Select Registered Vehicle <span class="req">*</span></label>
+                  <select id="chg-vehicle" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chg-station">Select Compatible Station <span class="req">*</span></label>
+                  <select id="chg-station" class="form-control" required></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="chg-point">Select Available Charging Point <span class="req">*</span></label>
+                  <select id="chg-point" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="chg-start-battery">Current Battery Level: <strong id="chg-start-bat-val">24%</strong></label>
+                  <input type="range" id="chg-start-battery" min="5" max="85" value="24" style="width:100%;accent-color:var(--primary);margin-top:8px;" />
+                </div>
+              </div>
+
+              <div id="chg-compat-info" style="margin-bottom:16px;"></div>
+
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-start-charging">
+                ⚡ Start Charging Session
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/charging.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Station Availability — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Real-Time Station Availability</h2>
+            <p>Inspect individual charging bays across all hubs with live simulated status updates.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="avail-toggle-sim">Pause Auto-Sim</button>
+            <button type="button" class="btn btn-primary btn-sm" id="avail-simulate-now">Simulate Update Now</button>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-bottom:20px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            <strong>Simulated Demo Data:</strong> Charging point statuses below are simulated periodically via JavaScript for demonstration purposes and do not reflect live hardware telemetry.
+            <span id="avail-last-sync" class="text-xs" style="margin-left:8px;opacity:0.85;"></span>
+          </div>
+        </div>
+
+        <div id="avail-vehicle-bar"></div>
+
+        <!-- 4 Status Summary KPIs -->
+        <section class="kpi-grid kpi-grid-4" id="avail-kpis"></section>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-item">
+            <label for="av-station">Charging Station</label>
+            <select id="av-station" class="form-control">
+              <option value="All">All Stations</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="av-connector">Connector Type</label>
+            <select id="av-connector" class="form-control">
+              <option value="All">All Connectors</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="av-status">Point Status</label>
+            <select id="av-status" class="form-control">
+              <option value="All">All Statuses</option>
+              <option value="Available">Available (Green)</option>
+              <option value="Occupied">Occupied (Red)</option>
+              <option value="Under Maintenance">Under Maintenance (Orange)</option>
+            </select>
+          </div>
+          <div class="filter-item" style="flex:0 0 auto;min-width:auto;">
+            <label class="checkbox-label" style="padding:9px 12px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;">
+              <input type="checkbox" id="av-compat-only" />
+              <span>Compatible Only</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="availability-sections" style="display:flex;flex-direction:column;gap:22px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/availability.js"></script>
+</body>
+</html>

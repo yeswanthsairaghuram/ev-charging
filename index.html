@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltGrid EV — Smart EV Charging Station Management System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <a href="index.html" class="landing-logo">
+        <span class="brand-logo-icon" style="width:36px;height:36px;border-radius:10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>VoltGrid EV</span>
+      </a>
+      <nav class="landing-nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="login.html">Demo Account</a>
+      </nav>
+      <div class="landing-nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div class="landing-container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span>⚡</span>
+            <span>Smart EV Charging Ecosystem • India</span>
+          </div>
+          <h1 class="hero-title">Power Every Mile With <span>Intelligent EV Charging</span></h1>
+          <p class="hero-subtitle">
+            Register your electric vehicles, match compatible CCS2, Type 2, CHAdeMO &amp; Bharat chargers, reserve bays in advance, track live kWh sessions, and pay seamlessly in one unified platform.
+          </p>
+          <div class="hero-actions">
+            <a href="login.html" class="btn btn-primary btn-lg">Launch Platform Demo</a>
+            <a href="register.html" class="btn btn-outline btn-lg">Create EV Owner Account</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>6 Hubs</strong>
+              <span>Pan-India Fast &amp; Rapid Stations</span>
+            </div>
+            <div class="hero-stat">
+              <strong>8 Connectors</strong>
+              <span>CCS2, Type 2, GB/T, Bharat &amp; More</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6 EV Classes</strong>
+              <span>Cars, Bikes, Scooters, Buses &amp; Fleets</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/ev-hero.svg" alt="VoltGrid EV Charging Station Illustration" />
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="landing-container">
+        <div class="section-head">
+          <h2>Everything EV Owners Need in One Dashboard</h2>
+          <p>Built end-to-end with vehicle compatibility checks, live simulated charger status, conflict-free slot booking, and energy analytics.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🚗</div>
+            <h3>Multi-Vehicle Garage</h3>
+            <p>Manage electric cars, scooters, bikes, three-wheelers, buses, and commercial vans with default EV &amp; connector matching.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Smart Station Finder</h3>
+            <p>Search hubs across Bengaluru, Mumbai, Delhi NCR &amp; Hyderabad by distance, charging speed, and compatible connectors.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Live Bay Availability</h3>
+            <p>Monitor Available, Occupied, and Maintenance charging bays with periodic simulated live status updates.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Conflict-Free Reservations</h3>
+            <p>8-step guided slot booking with automatic connector validation and double-booking prevention.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔋</div>
+            <h3>Live Charging Monitor</h3>
+            <p>Start and stop charging sessions with real-time kWh delivery, battery percentage progress, and ₹ cost calculation.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Energy Analytics &amp; Demo Pay</h3>
+            <p>Interactive Chart.js consumption insights paired with simulated UPI, Card, and Wallet receipts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="workflow" style="background:#FFFFFF;border-top:1px solid var(--border);">
+      <div class="landing-container">
+        <div class="section-head">
+          <h2>Seamless End-to-End Charging Workflow</h2>
+          <p>Try the pre-seeded demo account (<code>demo@voltgrid.in</code> / <code>Demo@123</code>) or register your own profile.</p>
+        </div>
+        <div style="text-align:center;">
+          <a href="login.html" class="btn btn-primary btn-lg">Sign In to VoltGrid Dashboard →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container landing-footer-inner">
+      <div><strong>VoltGrid EV</strong> — Smart EV Charging Station Management System (Frontend Demo)</div>
+      <div>All charging data, availability &amp; payments are simulated locally via browser localStorage.</div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      EVApp.seedDemoDataIfNeeded();
+    });
+  </script>
+</body>
+</html>

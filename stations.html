@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Charging Stations — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Find Charging Stations</h2>
+            <p>Search hubs by city, distance, speed, and automatic connector compatibility for your selected EV.</p>
+          </div>
+          <label class="checkbox-label" style="background:#FFFFFF;padding:8px 14px;border-radius:10px;border:1px solid var(--border);">
+            <input type="checkbox" id="st-only-compatible" checked />
+            <span>Only Compatible Chargers</span>
+          </label>
+        </div>
+
+        <div id="stations-vehicle-bar"></div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-item" style="min-width:210px;">
+            <label for="st-search">Search Name / City / Address</label>
+            <input type="search" id="st-search" class="form-control" placeholder="Indiranagar, Mumbai, BKC..." />
+          </div>
+          <div class="filter-item">
+            <label for="st-veh-type">Vehicle Type</label>
+            <select id="st-veh-type" class="form-control">
+              <option value="All">All Vehicle Types</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="st-connector">Connector</label>
+            <select id="st-connector" class="form-control">
+              <option value="All">All Connectors</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="st-speed">Charging Speed</label>
+            <select id="st-speed" class="form-control">
+              <option value="All">All Speeds</option>
+              <option value="Slow Charging">Slow Charging</option>
+              <option value="Fast Charging">Fast Charging</option>
+              <option value="Rapid Charging">Rapid Charging</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="st-avail">Availability</label>
+            <select id="st-avail" class="form-control">
+              <option value="All">All Stations</option>
+              <option value="Available">Has Available Bay</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="st-distance">Max Distance</label>
+            <select id="st-distance" class="form-control">
+              <option value="999">Any Distance</option>
+              <option value="3">Within 3 km</option>
+              <option value="6">Within 6 km</option>
+              <option value="10">Within 10 km</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stations-layout">
+          <div id="stations-list" style="display:flex;flex-direction:column;gap:16px;"></div>
+
+          <!-- Simulated Interactive Station Map -->
+          <div class="card simulated-map-card">
+            <div class="card-header">
+              <h3 class="card-title">Simulated Station Map</h3>
+              <span class="badge badge-neutral">Demo View</span>
+            </div>
+            <div class="card-body">
+              <div class="sim-map" id="sim-station-map">
+                <div class="sim-map-road-h" style="top:34%;"></div>
+                <div class="sim-map-road-h" style="top:68%;"></div>
+                <div class="sim-map-road-v" style="left:32%;"></div>
+                <div class="sim-map-road-v" style="left:68%;"></div>
+                <div class="map-user-dot" title="Your Demo Location"></div>
+              </div>
+              <div id="map-selected-info" style="margin-top:14px;font-size:0.85rem;color:var(--text-muted);">
+                Click any map pin to inspect station availability and pricing.
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:0.76rem;color:var(--text-muted);">
+                <span>🟢 Available Bays</span>
+                <span>🔴 All Occupied</span>
+                <span>🟠 Maintenance</span>
+                <span>🔵 Your Location</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/stations.js"></script>
+</body>
+</html>

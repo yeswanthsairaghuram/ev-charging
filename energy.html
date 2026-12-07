@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Consumption — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>Energy Consumption &amp; Analytics</h2>
+            <p>Monitor kWh usage, session durations, and charging costs across your electric vehicles.</p>
+          </div>
+          <label class="checkbox-label" style="background:#FFFFFF;padding:8px 14px;border-radius:10px;border:1px solid var(--border);">
+            <input type="checkbox" id="en-filter-active-veh" />
+            <span>Active Vehicle Only</span>
+          </label>
+        </div>
+
+        <div id="energy-vehicle-bar"></div>
+
+        <!-- 4 Summary Cards -->
+        <section class="kpi-grid kpi-grid-4" id="energy-kpis"></section>
+
+        <!-- Date / Period Filters -->
+        <div class="filter-bar">
+          <div class="filter-item" style="flex:2;">
+            <label>Time Period</label>
+            <div class="tabs" id="en-period-tabs">
+              <button type="button" class="tab-btn active" data-period="all">All Time</button>
+              <button type="button" class="tab-btn" data-period="daily">Daily</button>
+              <button type="button" class="tab-btn" data-period="weekly">Weekly</button>
+              <button type="button" class="tab-btn" data-period="monthly">Monthly</button>
+              <button type="button" class="tab-btn" data-period="custom">Custom Range</button>
+            </div>
+          </div>
+          <div class="filter-item hidden" id="en-custom-from-wrap">
+            <label for="en-from">From Date</label>
+            <input type="date" id="en-from" class="form-control" />
+          </div>
+          <div class="filter-item hidden" id="en-custom-to-wrap">
+            <label for="en-to">To Date</label>
+            <input type="date" id="en-to" class="form-control" />
+          </div>
+        </div>
+
+        <!-- 4 Charts Grid -->
+        <section class="grid-2" style="margin-bottom:22px;">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">1. Daily Energy Consumption (kWh)</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chart-daily-energy"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">2. Monthly Energy Consumption (kWh)</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chart-monthly-energy"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">3. Charging Cost Analysis by Vehicle (₹)</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chart-cost-analysis"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">4. Charging Session Cost Trend (₹)</h3></div>
+            <div class="card-body"><div class="chart-container"><canvas id="chart-session-history"></canvas></div></div>
+          </div>
+        </section>
+
+        <!-- Charging History Table -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Charging Session History</h3>
+            <span class="text-xs text-muted" id="en-table-count"></span>
+          </div>
+          <div class="card-body" style="padding:0;" id="energy-history-table"></div>
+          <div class="card-body" style="padding-top:0;" id="energy-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/energy.js"></script>
+</body>
+</html>

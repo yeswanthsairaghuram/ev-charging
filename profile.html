@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — VoltGrid EV Charging System</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-wrapper">
+      <header class="top-header" id="app-header"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2>My Profile &amp; Account Settings</h2>
+            <p>Manage your personal details, contact number, and demo account security.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-demo-data-btn">Reset All Demo Data</button>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <!-- Personal Info Card -->
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Personal Information</h3>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+                <div class="avatar-circle" id="prof-avatar" style="width:60px;height:60px;font-size:1.3rem;">AS</div>
+                <div>
+                  <h3 id="prof-display-name" style="font-size:1.15rem;"></h3>
+                  <div id="prof-display-email" class="text-sm text-muted"></div>
+                  <div id="prof-member-since" class="text-xs text-muted" style="margin-top:2px;"></div>
+                </div>
+              </div>
+
+              <form id="profile-info-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="prof-name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="prof-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="prof-email" class="form-control" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="prof-phone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="prof-phone" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-city">City</label>
+                    <input type="text" id="prof-city" class="form-control" placeholder="e.g. Bengaluru" />
+                  </div>
+                </div>
+                <div id="prof-info-err" class="form-error" style="margin-bottom:8px;"></div>
+                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Change Password Card -->
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Change Demo Password</h3>
+            </div>
+            <div class="card-body">
+              <form id="profile-password-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="prof-curr-pass">Current Password <span class="req">*</span></label>
+                  <input type="password" id="prof-curr-pass" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-new-pass">New Password (min 6 chars) <span class="req">*</span></label>
+                  <input type="password" id="prof-new-pass" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-conf-pass">Confirm New Password <span class="req">*</span></label>
+                  <input type="password" id="prof-conf-pass" class="form-control" required />
+                </div>
+                <div id="prof-pass-err" class="form-error" style="margin-bottom:8px;"></div>
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
